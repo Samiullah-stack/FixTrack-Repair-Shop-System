@@ -1,0 +1,30 @@
+================================================================================
+FIXTRACK REPAIR SHOP SYSTEM — PROJECT OVERVIEW
+================================================================================
+
+1. WHAT THE SYSTEM DOES
+FixTrack is a desktop application built with Java 21, JavaFX 23.0.2, and SQLite
+for managing day-to-day repair shop operations. It replaces paper job sheets and
+spreadsheets with a unified graphical interface covering customer intake, repair
+job tracking, technician assignment, spare parts inventory, invoicing, and
+workshop analytics.
+
+2. WHO USES IT
+- Shop Administrators / Front-Desk Staff: Log in, register customers, create new
+  job cards, update repair stages, generate invoices, and process payments.
+- Workshop Managers / Owners: Monitor live workshop KPIs on the Dashboard, check
+  low-stock alerts, review technician workload, and inspect revenue & repair
+  distribution on the Reports page.
+
+3. CORE GOAL
+Provide a clean, reliable, persistent, and easy-to-use desktop system that tracks
+every device from intake through diagnosis, repair, quality check, readiness,
+and final payment settlement, while demonstrating solid Object-Oriented
+Programming (OOP) and Data Access Object (DAO) design in Java.
+
+4. DATA PERSISTENCE & DEMO SEEDING
+On startup, DatabaseManager automatically creates `repair_shop.db` in the
+project root (the folder containing `pom.xml`) if it does not exist, enables
+SQLite foreign keys, verifies all 7 tables, and AppContext seeds realistic demo
+data (customers, technicians, spare parts, and sample job cards) when the
+database is empty.

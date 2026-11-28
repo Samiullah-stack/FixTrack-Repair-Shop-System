@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.controller.JobCardsController"
+      spacing="14" styleClass="view-container">
+
+    <!-- Filter & Action Bar -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <HBox spacing="8" alignment="CENTER_LEFT" styleClass="bento-card" prefHeight="40">
+            <SVGPath content="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M21 21l-4.35-4.35" styleClass="icon-svg" />
+            <TextField fx:id="txtSearch" promptText="Search Job #, customer, device, serial..." prefWidth="280" styleClass="text-field" />
+        </HBox>
+
+        <HBox spacing="6" alignment="CENTER_LEFT">
+            <Label text="Status" styleClass="bento-label" />
+            <ComboBox fx:id="cmbStatusFilter" prefWidth="150" />
+        </HBox>
+
+        <Button text="Refresh" onAction="#handleRefresh" styleClass="btn-secondary">
+            <graphic>
+                <SVGPath content="M1 4v6h6 M3.51 15a9 9 0 1 0 2.13-9.36L1 10" styleClass="icon-svg" />
+            </graphic>
+        </Button>
+
+        <Region HBox.hgrow="ALWAYS" />
+
+        <Button text="New Job Card" onAction="#handleNewJobCard" styleClass="btn-primary">
+            <graphic>
+                <SVGPath content="M12 5v14 M5 12h14" styleClass="icon-btn" />
+            </graphic>
+        </Button>
+    </HBox>
+
+    <!-- Main Content Area: Resizable SplitPane (TableView + Detail Drawer) -->
+    <SplitPane fx:id="splitPane" dividerPositions="0.65" VBox.vgrow="ALWAYS" styleClass="detail-split-pane">
+
+        <!-- Left: Job Cards TableView (UNCONSTRAINED so columns keep full widths + horizontal scrollbar) -->
+        <VBox spacing="0" minWidth="0" styleClass="bento-card">
+            <TableView fx:id="tblJobCards" VBox.vgrow="ALWAYS" styleClass="job-cards-table">
+                <columnResizePolicy>
+                    <TableView fx:constant="UNCONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="colJobId"      text="Job #"      minWidth="60"  prefWidth="70"  />
+                    <TableColumn fx:id="colCustomer"   text="Customer"   minWidth="130" prefWidth="185" />
+                    <TableColumn fx:id="colDevice"     text="Device"     minWidth="130" prefWidth="185" />
+                    <TableColumn fx:id="colSerial"     text="Serial"     minWidth="120" prefWidth="155" />
+                    <TableColumn fx:id="colTech"       text="Technician" minWidth="120" prefWidth="165" />
+                    <TableColumn fx:id="colStatus"     text="Status"     minWidth="140" prefWidth="155" />
+                    <TableColumn fx:id="colGrandTotal" text="Total"      minWidth="85"  prefWidth="105" />
+                    <TableColumn fx:id="colDate"       text="Logged"     minWidth="145" prefWidth="170" />
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Right: Scrollable Contextual Detail Drawer -->
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="0" maxWidth="Infinity"
+                    styleClass="scroll-container,detail-scroll-pane">
+            <StackPane styleClass="detail-drawer" minWidth="0" maxWidth="Infinity" prefWidth="-1">
+                <!-- Empty State Prompt -->
+                <VBox fx:id="drawerEmptyState" alignment="CENTER" spacing="12">
+                    <SVGPath content="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2 M9 2h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" styleClass="icon-svg" scaleX="1.6" scaleY="1.6" />
+                    <Label text="Select a job card to manage repair" styleClass="bento-label" wrapText="true" />
+                </VBox>
+
+                <!-- Populated State -->
+                <VBox fx:id="drawerContentState" spacing="10" visible="false">
+                    <!-- Title + Status Badge (wraps cleanly when narrow) -->
+                    <FlowPane hgap="10" vgap="6" alignment="CENTER_LEFT">
+                        <Label fx:id="lblDrawerJobTitle" text="Job #0" styleClass="header-title" minWidth="-Infinity" />
+                        <Label fx:id="lblDrawerStatusBadge" text="STATUS" styleClass="badge" minWidth="-Infinity" />
+                    </FlowPane>
+
+                    <!-- Spec Grid -->
+                    <GridPane hgap="6" vgap="3" styleClass="user-snippet,detail-info-grid">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="72" prefWidth="72" hgrow="NEVER" />
+                            <ColumnConstraints minWidth="0" hgrow="ALWAYS" />
+                        </columnConstraints>
+
+                        <Label text="Customer:" styleClass="bento-label" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.valignment="TOP" />
+                        <Label fx:id="lblDrawerCustomer" text="-" styleClass="user-name,detail-info-value" wrapText="true" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Device:" styleClass="bento-label" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                        <Label fx:id="lblDrawerDevice" text="-" styleClass="user-name,detail-info-value" wrapText="true" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label text="Serial:" styleClass="bento-label" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.valignment="TOP" />
+                        <Label fx:id="lblDrawerSerial" text="-" styleClass="detail-info-value,detail-info-muted" wrapText="true" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label text="Technician:" styleClass="bento-label" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.valignment="TOP" />
+                        <Label fx:id="lblDrawerTech" text="-" styleClass="detail-info-value,detail-info-muted" wrapText="true" minWidth="0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                    </GridPane>
+
+                    <!-- Diagnosis & Complaint -->
+                    <VBox spacing="3">
+                        <Label text="COMPLAINT" styleClass="bento-label" />
+                        <Label fx:id="lblDrawerComplaint" text="None" wrapText="true" minWidth="0" styleClass="bento-label" />
+                    </VBox>
+                    <VBox spacing="3">
+                        <Label text="DIAGNOSIS" styleClass="bento-label" />
+                        <Label fx:id="lblDrawerDiagnosis" text="Pending" wrapText="true" minWidth="0" styleClass="user-name" />
+                    </VBox>
+
+                    <!-- Financial Row: 3 equal-width columns -->
+                    <GridPane hgap="8" vgap="6" styleClass="bento-card,detail-finance-card">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" />
+                            <ColumnConstraints percentWidth="33.33" hgrow="ALWAYS" />
+                            <ColumnConstraints percentWidth="33.34" hgrow="ALWAYS" />
+                        </columnConstraints>
+
+                        <VBox spacing="2" GridPane.columnIndex="0">
+                            <Label text="LABOR" styleClass="bento-label" minWidth="-Infinity" />
+                            <Label fx:id="lblDrawerLabor" text="\$0.00" styleClass="user-name" minWidth="-Infinity" />
+                        </VBox>
+                        <VBox spacing="2" GridPane.columnIndex="1">
+                            <Label text="PARTS" styleClass="bento-label" minWidth="-Infinity" />
+                            <Label fx:id="lblDrawerParts" text="\$0.00" styleClass="user-name" minWidth="-Infinity" />
+                        </VBox>
+                        <VBox spacing="2" GridPane.columnIndex="2">
+                            <Label text="TOTAL" styleClass="bento-label" minWidth="-Infinity" />
+                            <Label fx:id="lblDrawerTotal" text="\$0.00" styleClass="header-title" minWidth="-Infinity" />
+                        </VBox>
+                    </GridPane>
+
+                    <Separator />
+
+                    <!-- Direct Action Buttons: 2-column GridPane with full readable labels -->
+                    <GridPane hgap="8" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50" hgrow="ALWAYS" />
+                            <ColumnConstraints percentWidth="50" hgrow="ALWAYS" />
+                        </columnConstraints>
+
+                        <Button fx:id="btnAdvanceStatus" text="Advance Status" onAction="#handleAdvanceStatus"
+                                maxWidth="Infinity" minHeight="36" wrapText="true" styleClass="btn-primary"
+                                GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Button fx:id="btnAssignTech" text="Assign Tech" onAction="#handleAssignTech"
+                                maxWidth="Infinity" minHeight="36" wrapText="true" styleClass="btn-secondary"
+                                GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Button fx:id="btnUpdateDiagnosis" text="Diagnosis &amp; Labor" onAction="#handleUpdateDiagnosis"
+                                maxWidth="Infinity" minHeight="36" wrapText="true" styleClass="btn-secondary"
+                                GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Button fx:id="btnAddParts" text="Add Parts" onAction="#handleAddParts"
+                                maxWidth="Infinity" minHeight="36" wrapText="true" styleClass="btn-secondary"
+                                GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Button fx:id="btnGenerateInvoice" text="Generate Invoice" onAction="#handleGenerateInvoiceForJob"
+                                maxWidth="Infinity" minHeight="36" styleClass="btn-outline"
+                                GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2" />
+                    </GridPane>
+                </VBox>
+            </StackPane>
+        </ScrollPane>
+
+    </SplitPane>
+
+</VBox>

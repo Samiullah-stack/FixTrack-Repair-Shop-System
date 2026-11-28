@@ -1,0 +1,30 @@
+================================================================================
+FIXTRACK REPAIR SHOP SYSTEM — FUTURE FEATURES & ROADMAP
+================================================================================
+
+Realistic enhancements that build naturally on the existing architecture:
+
+1. Database-Backed User Authentication & Roles
+   - Connect LoginController to the existing `users` table (already defined in
+     DatabaseManager) with hashed passwords and role-based permissions for Admin
+     vs. Technician accounts.
+
+2. Printable / PDF Invoice & Job Card Receipts
+   - Export formatted JobCard and Invoice summaries to PDF for customer
+     handouts and email attachments.
+
+3. Customer Repair History Drawer
+   - Display past JobCards directly inside the Customers view when selecting a
+     customer row.
+
+4. Inventory Reorder & Supplier Tracking
+   - Add supplier contact info, reorder thresholds per part, and purchase order
+     history when restocking low-stock parts.
+
+5. Date-Range Filtering & CSV Export on Reports
+   - Filter revenue and repair metrics by custom date ranges and export report
+     tables to CSV.
+
+6. Automated Unit & Integration Tests
+   - Add JUnit 5 tests for JobCard state transitions, Invoice calculations,
+     Part stock updates, and DAO persistence using an in-memory SQLite database.

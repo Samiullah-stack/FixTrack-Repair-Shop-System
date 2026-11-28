@@ -1,0 +1,47 @@
+================================================================================
+FIXTRACK REPAIR SHOP SYSTEM — SYSTEM MODULES
+================================================================================
+
+1. LOGIN & SESSION SHELL (LoginController, MainLayoutController)
+   - Login screen with username/password authentication (demo: admin / 1234),
+     password show/hide toggle, and a one-click "Fill Demo Credentials" action.
+   - MainLayout provides a persistent left sidebar with SVG icons, active view
+     highlighting, a "Logged in: Admin" button, a Light/Dark theme toggle
+     (persisted across launches via java.util.prefs.Preferences), and Logout
+     with confirmation dialog.
+
+2. DASHBOARD (DashboardController)
+   - Live summary cards: Total Revenue, Open Repairs, Completed Jobs,
+     Pending Payments, Total Customers, and Active Technicians.
+   - Active Repairs table and Low Stock Alerts table (parts with stock <= 5).
+   - Quick-action buttons to jump to Job Cards, Customers, or Inventory.
+
+3. CUSTOMERS (CustomersController)
+   - Searchable customer directory (ID, Name, Phone, Total Jobs).
+   - Add Customer dialog and quick "Create Job Card" flow.
+
+4. JOB CARDS (JobCardsController)
+   - Resizable SplitPane with a horizontal-scrolling Job Cards table on the left
+     and a contextual detail panel on the right.
+   - Search by Job #, customer name, device, or serial number, plus status filter.
+   - Actions: New Job Card, Advance Status, Assign Technician, Diagnosis & Labor,
+     Add Parts (deducts stock automatically), and Generate Invoice.
+
+5. INVENTORY (InventoryController)
+   - Parts catalog with Part ID, Name, Stock Quantity, Unit Price, and Low Stock
+     status badges (LOW_STOCK_THRESHOLD = 5).
+   - Add Part, Restock existing parts, and Edit Price dialogs.
+
+6. TECHNICIANS (TechniciansController)
+   - Technician roster showing ID, Name, Specialty, and Active Jobs count.
+   - Add Technician dialog.
+
+7. INVOICING (InvoicesController)
+   - Lists all invoices with Invoice #, Job #, Customer, Labor, Parts, Discount,
+     Grand Total, and Payment Status (PENDING, PAID_CASH, PAID_CARD).
+   - Generate Invoice for READY/COMPLETED jobs with optional discount, Process
+     Payment (which marks the linked JobCard COMPLETED), and View Receipt dialog.
+
+8. REPORTS (ReportsController)
+   - Revenue & repair status breakdown, donut chart / visual distribution, and
+     technician workload statistics (active vs. completed jobs).

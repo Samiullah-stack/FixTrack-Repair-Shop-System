@@ -1,0 +1,44 @@
+================================================================================
+FIXTRACK REPAIR SHOP SYSTEM — OBJECT-ORIENTED PROGRAMMING (OOP) DESIGN
+================================================================================
+
+1. PACKAGE STRUCTURE
+   - model/       : Core domain entities (Customer, Part, Technician)
+   - business/    : Workflow & billing entities (JobCard, Invoice)
+   - database/    : SQLite connection & schema setup (DatabaseManager)
+   - dao/         : Data Access Objects (CustomerDAO, TechnicianDAO,
+                    InventoryDAO, JobCardDAO, InvoiceDAO)
+   - ui/          : JavaFX entry points (FixTrackApp, Launcher)
+   - ui/context/  : Shared application state (AppContext)
+   - ui/controller: FXML view controllers (Login, MainLayout, Dashboard,
+                    Customers, JobCards, Inventory, Technicians, Invoices, Reports)
+   - ui/util/     : Vector icon helper (SvgIcons)
+
+2. OOP CONCEPTS APPLIED IN THE CODEBASE
+   - Encapsulation:
+     All entity fields are private (e.g., Customer.customerId, Part.stockQuantity,
+     JobCard.status, Invoice.grandTotal) with controlled getters/setters and
+     validation (e.g., Part.updateStock prevents negative stock; Invoice clamps
+     discount and grandTotal to >= 0). Defensive copies are returned for lists
+     such as Customer.getJobHistory(), Technician.getActiveJobs(), and
+     JobCard.getPartsUsed().
+   - Abstraction & Separation of Concerns:
+     UI controllers never write raw SQL. Instead, they delegate persistence to
+     DAO classes (CustomerDAO, JobCardDAO, etc.), which hide JDBC Connection,
+     PreparedStatement, and ResultSet details behind clean Java methods.
+   - Composition / Aggregation:
+     JobCard composes a Customer, an optional Technician, and a list of
+     JobCard.PartLineItem objects (each wrapping a Part and quantity).
+     Invoice aggregates a JobCard to compute labor + parts - discount.
+   - Inheritance & Interfaces:
+     FixTrackApp extends javafx.application.Application and overrides init() and
+     start(Stage). Controllers implement JavaFX callbacks and custom
+     StringConverter<T> / TableCell<S, T> subclasses (polymorphic cell rendering
+     and ComboBox formatting).
+   - Enumerations (Type-Safe State Machines):
+     JobCard.RepairStatus (INTAKE, DIAGNOSIS, AWAITING_APPROVAL, REPAIRING,
+     QUALITY_CHECK, READY, COMPLETED, CANCELLED) and Invoice.PaymentStatus
+     (PENDING, PAID_CASH, PAID_CARD) enforce valid states.
+   - Singleton Pattern:
+     AppContext uses a private constructor and static INSTANCE to share DAO
+     singletons, primaryStage, currentUser, and darkModeProperty across scenes.

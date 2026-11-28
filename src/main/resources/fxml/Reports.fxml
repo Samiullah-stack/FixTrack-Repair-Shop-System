@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.controller.ReportsController"
+            fitToWidth="true" styleClass="scroll-container">
+
+    <VBox spacing="18" styleClass="view-container">
+
+        <!-- Top Header Bar -->
+        <HBox spacing="14" alignment="CENTER_LEFT">
+            <Label text="Analytics &amp; Performance" styleClass="header-title" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Button text="Refresh" onAction="#handleRefresh" styleClass="btn-secondary">
+                <graphic>
+                    <SVGPath content="M1 4v6h6 M3.51 15a9 9 0 1 0 2.13-9.36L1 10" styleClass="icon-svg" />
+                </graphic>
+            </Button>
+        </HBox>
+
+        <!-- 1. Bento Financial Metrics Row -->
+        <GridPane hgap="14" vgap="14">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="20" />
+                <ColumnConstraints percentWidth="20" />
+                <ColumnConstraints percentWidth="20" />
+                <ColumnConstraints percentWidth="20" />
+                <ColumnConstraints percentWidth="20" />
+            </columnConstraints>
+
+            <VBox GridPane.columnIndex="0" styleClass="bento-card,bento-featured-cyan">
+                <Label text="REALIZED REVENUE" styleClass="bento-label" />
+                <Label fx:id="lblRealizedRevenue" text="\$0.00" styleClass="bento-number" />
+            </VBox>
+
+            <VBox GridPane.columnIndex="1" styleClass="bento-card">
+                <Label text="PENDING RECEIVABLES" styleClass="bento-label" />
+                <Label fx:id="lblPendingReceivables" text="\$0.00" styleClass="bento-number" />
+            </VBox>
+
+            <VBox GridPane.columnIndex="2" styleClass="bento-card,bento-hero">
+                <Label text="TOTAL INVOICED" styleClass="bento-label" />
+                <Label fx:id="lblTotalInvoiced" text="\$0.00" styleClass="bento-number" />
+            </VBox>
+
+            <VBox GridPane.columnIndex="3" styleClass="bento-card">
+                <Label text="DISCOUNTS" styleClass="bento-label" />
+                <Label fx:id="lblDiscountsGiven" text="\$0.00" styleClass="bento-number" />
+            </VBox>
+
+            <VBox GridPane.columnIndex="4" styleClass="bento-card">
+                <Label text="AVERAGE TICKET" styleClass="bento-label" />
+                <Label fx:id="lblAverageTicket" text="\$0.00" styleClass="bento-number" />
+            </VBox>
+        </GridPane>
+
+        <!-- 2. Two-Column Split: Lifecycle Funnel & Technician Productivity -->
+        <HBox spacing="16">
+            <!-- Left: Repair Lifecycle Funnel -->
+            <VBox spacing="12" HBox.hgrow="ALWAYS" styleClass="bento-card" prefWidth="600">
+                <VBox spacing="2">
+                    <Label text="Repair Lifecycle Funnel" styleClass="header-title" />
+                    <Label text="Repair Lifecycle Funnel" styleClass="bento-label" />
+                </VBox>
+
+                <HBox spacing="18" alignment="CENTER_LEFT">
+                    <!-- Funnel stage list on left -->
+                    <VBox spacing="6" prefWidth="175">
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Intake" styleClass="bento-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCountIntake" text="0" styleClass="user-name" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Diagnosis" styleClass="bento-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCountDiag" text="0" styleClass="user-name" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Awaiting Approval" styleClass="bento-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCountApproval" text="0" styleClass="user-name" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Repairing" styleClass="bento-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCountRepair" text="0" styleClass="user-name" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Quality Check" styleClass="bento-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCountQuality" text="0" styleClass="user-name" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Ready for Collection" styleClass="bento-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCountReady" text="0" styleClass="user-name" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Completed" styleClass="bento-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCountCompleted" text="0" styleClass="user-name" />
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="8">
+                            <Label text="Cancelled" styleClass="bento-label" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Label fx:id="lblCountCancelled" text="0" styleClass="user-name" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- Center Donut Gauge -->
+                    <StackPane prefWidth="190" prefHeight="190">
+                        <Arc centerX="95" centerY="95" radiusX="70" radiusY="70" startAngle="30" length="70"
+                             type="OPEN" fill="transparent" strokeWidth="18" strokeLineCap="ROUND" styleClass="donut-arc-beige" />
+                        <Arc centerX="95" centerY="95" radiusX="70" radiusY="70" startAngle="110" length="120"
+                             type="OPEN" fill="transparent" strokeWidth="18" strokeLineCap="ROUND" styleClass="donut-arc-blue" />
+                        <Arc centerX="95" centerY="95" radiusX="70" radiusY="70" startAngle="240" length="80"
+                             type="OPEN" fill="transparent" strokeWidth="18" strokeLineCap="ROUND" styleClass="donut-arc-green" />
+                        <Arc centerX="95" centerY="95" radiusX="70" radiusY="70" startAngle="330" length="50"
+                             type="OPEN" fill="transparent" strokeWidth="18" strokeLineCap="ROUND" styleClass="donut-arc-red" />
+
+                        <Circle radius="52" styleClass="donut-center-circle" />
+
+                        <VBox alignment="CENTER" spacing="1">
+                            <Label fx:id="lblActiveRepairsTotal" text="0" styleClass="donut-text-number" />
+                            <Label text="ACTIVE" styleClass="donut-text-label" />
+                            <Label text="REPAIRS" styleClass="donut-text-label" />
+                        </VBox>
+                    </StackPane>
+
+                    <!-- Right Throughput Curve -->
+                    <VBox alignment="CENTER" spacing="8" prefWidth="110">
+                        <Label text="Weekly&#10;Throughput" styleClass="donut-text-label" textAlignment="CENTER" />
+                        <SVGPath content="M 22 0 C 45 35, 0 70, 32 105 C 50 140, 5 175, 22 200" styleClass="wave-throughput" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Right: Technician Productivity Table -->
+            <VBox spacing="8" styleClass="bento-card" prefWidth="480">
+                <VBox spacing="2">
+                    <Label text="Technician Productivity" styleClass="header-title" />
+                    <Label text="Technician Productivity" styleClass="bento-label" />
+                </VBox>
+
+                <TableView fx:id="tblTechStats" prefHeight="260">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colTechName" text="Technician" prefWidth="135" />
+                        <TableColumn fx:id="colTechSpecialty" text="Specialty" prefWidth="160" />
+                        <TableColumn fx:id="colTechActiveJobs" text="Active" prefWidth="75" />
+                        <TableColumn fx:id="colTechCompletedJobs" text="Compl" prefWidth="75" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+
+        <!-- 3. Inventory Supply Health Bento Row -->
+        <HBox spacing="16">
+            <HBox spacing="16" alignment="CENTER_LEFT" styleClass="bento-card" HBox.hgrow="ALWAYS">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="CATALOGUE SKUS" styleClass="bento-label" />
+                    <Label fx:id="lblTotalSKUs" text="0" styleClass="bento-number" />
+                </VBox>
+                <SVGPath content="M4 18v-4 M9 18v-8 M14 18v-12 M19 18v-6" styleClass="icon-spark-cyan" scaleX="1.8" scaleY="1.8" />
+            </HBox>
+
+            <HBox spacing="16" alignment="CENTER_LEFT" styleClass="bento-card" HBox.hgrow="ALWAYS">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="INVENTORY VALUATION" styleClass="bento-label" />
+                    <Label fx:id="lblTotalInventoryValue" text="\$0.00" styleClass="bento-number" />
+                </VBox>
+                <SVGPath content="M2 18 L10 14 L18 17 L26 8 L34 11 L42 2" styleClass="icon-spark-line" scaleX="1.8" scaleY="1.8" />
+            </HBox>
+
+            <HBox spacing="16" alignment="CENTER_LEFT" styleClass="bento-card" HBox.hgrow="ALWAYS">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="LOW STOCK SKUS" styleClass="bento-label" />
+                    <Label fx:id="lblLowStockAlertCount" text="0" styleClass="bento-number" />
+                </VBox>
+                <SVGPath content="M4 18v-6 M9 18v-10 M14 18v-14 M19 18v-8" styleClass="icon-spark-coral" scaleX="1.8" scaleY="1.8" />
+            </HBox>
+        </HBox>
+
+    </VBox>
+
+</ScrollPane>

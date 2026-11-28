@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.controller.DashboardController"
+            fitToWidth="true" styleClass="scroll-container">
+
+    <VBox spacing="20" styleClass="view-container">
+
+        <!-- Top Action Header -->
+        <HBox spacing="14" alignment="CENTER_LEFT">
+            <VBox spacing="2">
+                <Label text="Workshop Overview" styleClass="header-title" />
+                <Label text="Live workshop metrics and queue status" styleClass="bento-label" />
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <HBox spacing="10">
+                <Button text="+ New Job Card" onAction="#handleQuickNewJob" styleClass="btn-primary" />
+                <Button text="Add Customer" onAction="#handleQuickNewCustomer" styleClass="btn-secondary">
+                    <graphic>
+                        <SVGPath content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" styleClass="icon-svg" />
+                    </graphic>
+                </Button>
+                <Button text="Restock" onAction="#handleQuickRestock" styleClass="btn-secondary">
+                    <graphic>
+                        <SVGPath content="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" styleClass="icon-svg" />
+                    </graphic>
+                </Button>
+            </HBox>
+        </HBox>
+
+        <!-- Bento Grid Row -->
+        <GridPane hgap="14" vgap="14">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="26" />
+                <ColumnConstraints percentWidth="22" />
+                <ColumnConstraints percentWidth="13" />
+                <ColumnConstraints percentWidth="13" />
+                <ColumnConstraints percentWidth="13" />
+                <ColumnConstraints percentWidth="13" />
+            </columnConstraints>
+
+            <VBox GridPane.columnIndex="0" styleClass="bento-card,bento-hero">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="TOTAL REVENUE" styleClass="bento-label" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="+12% this week" styleClass="bento-trend" />
+                </HBox>
+                <Label fx:id="lblTotalRevenue" text="\$0.00" styleClass="bento-number" />
+            </VBox>
+
+            <VBox GridPane.columnIndex="1" styleClass="bento-card,bento-hero-teal">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="OPEN REPAIRS" styleClass="bento-label" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Circle radius="3.5" fill="#5E81AC" />
+                </HBox>
+                <Label fx:id="lblOpenJobs" text="0" styleClass="bento-number" />
+            </VBox>
+
+            <VBox GridPane.columnIndex="2" styleClass="bento-card">
+                <Label text="COMPLETED" styleClass="bento-label" />
+                <Label fx:id="lblCompletedJobs" text="0" styleClass="bento-number" />
+            </VBox>
+
+            <VBox GridPane.columnIndex="3" styleClass="bento-card">
+                <Label text="PENDING PAY" styleClass="bento-label" />
+                <Label fx:id="lblPendingPayments" text="0" styleClass="bento-number" />
+            </VBox>
+
+            <VBox GridPane.columnIndex="4" styleClass="bento-card">
+                <Label text="CUSTOMERS" styleClass="bento-label" />
+                <Label fx:id="lblTotalCustomers" text="0" styleClass="bento-number" />
+            </VBox>
+
+            <VBox GridPane.columnIndex="5" styleClass="bento-card">
+                <Label text="TECHNICIANS" styleClass="bento-label" />
+                <Label fx:id="lblActiveTechnicians" text="0" styleClass="bento-number" />
+            </VBox>
+        </GridPane>
+
+        <!-- Bottom Split Panels -->
+        <HBox spacing="16">
+            <!-- Active Repairs Table (Left, 65%) -->
+            <VBox HBox.hgrow="ALWAYS" styleClass="bento-card" prefWidth="680">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Active Repairs" styleClass="header-title" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="View All" onAction="#handleQuickNewJob" styleClass="btn-ghost" />
+                </HBox>
+
+                <TableView fx:id="tblRecentJobs" prefHeight="310">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colJobId" text="Job #" prefWidth="65" />
+                        <TableColumn fx:id="colJobCustomer" text="Customer" prefWidth="150" />
+                        <TableColumn fx:id="colJobDevice" text="Device" prefWidth="160" />
+                        <TableColumn fx:id="colJobTech" text="Technician" prefWidth="130" />
+                        <TableColumn fx:id="colJobStatus" text="Status" prefWidth="120" />
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- Low Stock Alerts Table (Right, 35%) -->
+            <VBox styleClass="bento-card" prefWidth="380">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Low Stock Alerts" styleClass="header-title" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button text="Inventory" onAction="#handleQuickRestock" styleClass="btn-ghost" />
+                </HBox>
+
+                <TableView fx:id="tblLowStock" prefHeight="310">
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                    <columns>
+                        <TableColumn fx:id="colPartName" text="Part" prefWidth="170" />
+                        <TableColumn fx:id="colPartStock" text="Stock" prefWidth="80" />
+                        <TableColumn fx:id="colPartPrice" text="Unit Price" prefWidth="95" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+
+    </VBox>
+
+</ScrollPane>

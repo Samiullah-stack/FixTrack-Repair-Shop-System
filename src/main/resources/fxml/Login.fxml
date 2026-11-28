@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ui.controller.LoginController"
+           styleClass="login-root">
+
+    <!-- Centered Floating Card -->
+    <HBox styleClass="login-split-card">
+
+        <!-- Left Gradient Panel (~42% width) -->
+        <VBox styleClass="login-left-panel" prefWidth="378" HBox.hgrow="NEVER">
+            <!-- Logo tile + brand title -->
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <StackPane styleClass="login-logo-tile">
+                    <ImageView fitWidth="36" fitHeight="36" preserveRatio="true">
+                        <image>
+                            <Image url="@../images/logo.png" />
+                        </image>
+                    </ImageView>
+                </StackPane>
+                <Label text="FixTrack" styleClass="login-brand-title-white" />
+            </HBox>
+
+            <!-- Tagline -->
+            <Label text="Repair shop management, simplified." styleClass="login-tagline" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <!-- Feature bullets with white check icons -->
+            <VBox spacing="14">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <SVGPath content="M20 6L9 17l-5-5" styleClass="icon-check-white" />
+                    <Label text="Real-Time Repair Lifecycle" styleClass="login-feature-item-white" />
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <SVGPath content="M20 6L9 17l-5-5" styleClass="icon-check-white" />
+                    <Label text="Integrated Inventory &amp; Stock" styleClass="login-feature-item-white" />
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <SVGPath content="M20 6L9 17l-5-5" styleClass="icon-check-white" />
+                    <Label text="Billing &amp; Payment Settlement" styleClass="login-feature-item-white" />
+                </HBox>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Label text="v1.0" styleClass="login-version-label" />
+        </VBox>
+
+        <!-- Right Form Panel -->
+        <VBox HBox.hgrow="ALWAYS" alignment="CENTER" styleClass="login-form-panel">
+            <VBox maxWidth="320" spacing="20">
+
+                <!-- Header -->
+                <VBox spacing="4">
+                    <Label text="Welcome back" styleClass="login-welcome" />
+                    <Label text="Sign In" styleClass="login-signin-title" />
+                    <Label text="Enter your credentials to continue" styleClass="login-subtitle" />
+                </VBox>
+
+                <!-- Fields -->
+                <VBox spacing="14">
+                    <!-- Username -->
+                    <VBox spacing="6">
+                        <Label text="Username" styleClass="bento-label" />
+                        <HBox styleClass="login-input-wrapper">
+                            <SVGPath content="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" styleClass="login-field-icon" />
+                            <TextField fx:id="usernameField" promptText="Username" onAction="#handleLogin" HBox.hgrow="ALWAYS" styleClass="login-field-inner" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- Password -->
+                    <VBox spacing="6">
+                        <Label text="Password" styleClass="bento-label" />
+                        <HBox styleClass="login-input-wrapper">
+                            <SVGPath content="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" styleClass="login-field-icon" />
+                            <PasswordField fx:id="passwordField" promptText="••••••" onAction="#handleLogin" HBox.hgrow="ALWAYS" styleClass="login-field-inner" />
+                            <TextField fx:id="passwordVisible" promptText="••••••" onAction="#handleLogin" HBox.hgrow="ALWAYS" styleClass="login-field-inner" visible="false" managed="false" />
+                            <Button fx:id="btnShowPassword" onAction="#handleShowHidePassword" styleClass="btn-show-password">
+                                <graphic>
+                                    <SVGPath content="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" styleClass="icon-svg" />
+                                </graphic>
+                            </Button>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Error label: soft red pill, hidden by default -->
+                    <Label fx:id="errorLabel" styleClass="badge-cancelled,login-error" visible="false" managed="false" wrapText="true" />
+                </VBox>
+
+                <!-- Buttons -->
+                <VBox spacing="10" alignment="CENTER">
+                    <Button fx:id="btnLogin" text="Sign In" onAction="#handleLogin" maxWidth="Infinity" styleClass="btn-primary,login-btn-signin" contentDisplay="RIGHT">
+                        <graphic>
+                            <SVGPath content="M5 12h14 M12 5l7 7-7 7" styleClass="icon-btn" />
+                        </graphic>
+                    </Button>
+                    <Button text="Fill Demo Credentials" onAction="#handleQuickDemoFill" maxWidth="Infinity" styleClass="login-demo-link" />
+                </VBox>
+
+            </VBox>
+        </VBox>
+
+    </HBox>
+
+</StackPane>

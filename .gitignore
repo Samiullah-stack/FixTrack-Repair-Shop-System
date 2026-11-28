@@ -1,0 +1,14 @@
+target/
+.vscode/
+*.code-workspace
+*.class
+*.log
+*.db
+*.db-journal
+nbproject/private/
+build/
+dist/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

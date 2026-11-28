@@ -1,0 +1,67 @@
+================================================================================
+FIXTRACK REPAIR SHOP SYSTEM — DATABASE DESIGN (SQLITE — repair_shop.db)
+================================================================================
+
+Database Engine : SQLite (via org.xerial:sqlite-jdbc 3.45.1.0)
+Initializer     : database.DatabaseManager.initializeDatabase()
+Foreign Keys    : PRAGMA foreign_keys = ON;
+Location        : repair_shop.db in the project root (next to pom.xml)
+
+TABLES & COLUMNS
+--------------------------------------------------------------------------------
+1. customers
+   - customer_id   INTEGER PRIMARY KEY AUTOINCREMENT
+   - name          TEXT NOT NULL
+   - phone         TEXT NOT NULL
+
+2. technicians
+   - tech_id       INTEGER PRIMARY KEY AUTOINCREMENT
+   - name          TEXT NOT NULL
+   - specialty     TEXT NOT NULL
+
+3. inventory
+   - part_id       INTEGER PRIMARY KEY AUTOINCREMENT
+   - part_name     TEXT NOT NULL
+   - stock_quantity INTEGER NOT NULL
+   - price         REAL NOT NULL
+
+4. users
+   - user_id       INTEGER PRIMARY KEY AUTOINCREMENT
+   - username      TEXT UNIQUE NOT NULL
+   - password_hash TEXT NOT NULL
+   - role          TEXT NOT NULL
+   - email         TEXT UNIQUE NOT NULL
+   - reset_token   TEXT
+   - token_expiry  DATETIME
+
+5. job_cards
+   - job_id        INTEGER PRIMARY KEY AUTOINCREMENT
+   - customer_id   INTEGER REFERENCES customers(customer_id)
+   - tech_id       INTEGER REFERENCES technicians(tech_id)
+   - device_details TEXT
+   - serial_no     TEXT
+   - complaint     TEXT
+   - diagnosis     TEXT
+   - status        TEXT NOT NULL
+   - labor_charge  REAL DEFAULT 0.0
+   - date_created  TEXT NOT NULL
+
+6. job_parts (Composite Primary Key join table)
+   - job_id        INTEGER REFERENCES job_cards(job_id)
+   - part_id       INTEGER REFERENCES inventory(part_id)
+   - quantity      INTEGER NOT NULL
+   - PRIMARY KEY (job_id, part_id)
+
+7. invoices
+   - invoice_id     INTEGER PRIMARY KEY AUTOINCREMENT
+   - job_id         INTEGER REFERENCES job_cards(job_id)
+   - discount       REAL DEFAULT 0.0
+   - grand_total    REAL NOT NULL
+   - payment_status TEXT NOT NULL
+
+RELATIONSHIPS
+--------------------------------------------------------------------------------
+- customers (1) ----< (N) job_cards
+- technicians (1) --< (N) job_cards
+- job_cards (N) >---< (M) inventory   (via job_parts)
+- job_cards (1) ----< (N) invoices

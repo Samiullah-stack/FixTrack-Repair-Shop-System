@@ -1,0 +1,49 @@
+================================================================================
+FIXTRACK REPAIR SHOP SYSTEM — GRAPHICAL & JOB CARD WORKFLOW
+================================================================================
+
+1. APPLICATION NAVIGATION FLOW
+--------------------------------------------------------------------------------
+  [ FixTrackApp.start() ]
+           |
+           v
+  +--------------------+
+  |    Login.fxml      |  (admin / 1234, or "Fill Demo Credentials")
+  +--------------------+
+           |  Successful Login
+           v
+  +----------------------------------------------------------+
+  |                     MainLayout.fxml                      |
+  |  Sidebar Navigation            |  Center Content Area    |
+  |  - Dashboard                   |  -> Dashboard.fxml      |
+  |  - Customers                   |  -> Customers.fxml      |
+  |  - Job Cards                   |  -> JobCards.fxml       |
+  |  - Inventory                   |  -> Inventory.fxml      |
+  |  - Technicians                 |  -> Technicians.fxml    |
+  |  - Invoicing                   |  -> Invoices.fxml       |
+  |  - Reports                     |  -> Reports.fxml        |
+  |  - Dark/Light Mode Toggle      |                         |
+  |  - Logged in / Logout          |                         |
+  +----------------------------------------------------------+
+
+2. JOB CARD LIFECYCLE (JobCard.RepairStatus)
+--------------------------------------------------------------------------------
+  [ INTAKE ]
+      |  (Assign Technician -> auto-advances if INTAKE)
+      v
+  [ DIAGNOSIS ]
+      |  (Record diagnosis notes & labor charge)
+      v
+  [ AWAITING_APPROVAL ] -----(Customer rejects)-----> [ CANCELLED ]
+      |  (Customer approves)
+      v
+  [ REPAIRING ]  (Consume spare parts from Inventory; stock deducted)
+      |
+      v
+  [ QUALITY_CHECK ]
+      |
+      v
+  [ READY ]  (Eligible for Invoice generation in Invoicing)
+      |  (Invoice.processPayment(PAID_CASH / PAID_CARD))
+      v
+  [ COMPLETED ]
