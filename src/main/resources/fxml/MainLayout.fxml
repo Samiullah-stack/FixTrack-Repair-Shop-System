@@ -5,9 +5,10 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
 
-<BorderPane fx:id="mainRoot" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="ui.controller.MainLayoutController"
-            styleClass="app-root">
+<StackPane fx:id="rootStack" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="ui.controller.MainLayoutController"
+           styleClass="app-root">
+<BorderPane fx:id="mainRoot" styleClass="app-root">
 
     <!-- Sleek Sidebar -->
     <left>
@@ -100,10 +101,6 @@
 
             <HBox spacing="14" alignment="CENTER_RIGHT">
                 <Label fx:id="lblCurrentDate" text="Date" styleClass="bento-label" minWidth="80" minHeight="-Infinity" />
-                <HBox spacing="6" alignment="CENTER_LEFT" styleClass="status-badge">
-                    <Circle radius="3.5" fill="#3E7A55" />
-                    <Label text="Live DB" styleClass="live-db-text" />
-                </HBox>
             </HBox>
         </HBox>
     </top>
@@ -114,3 +111,4 @@
     </center>
 
 </BorderPane>
+</StackPane>

@@ -1,6 +1,7 @@
 package ui.controller;
 
 import javafx.animation.FadeTransition;
+import javafx.animation.Interpolator;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -8,6 +9,8 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.image.WritableImage;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.SVGPath;
@@ -25,8 +28,12 @@ import java.util.Optional;
 
 public class MainLayoutController {
 
+    @FXML private StackPane rootStack;
     @FXML private BorderPane mainRoot;
     @FXML private StackPane contentArea;
+
+    private FadeTransition themeTransition;
+    private ImageView themeOverlay;
 
     @FXML private Label lblCurrentDate;
     @FXML private Label viewTitleLabel;
@@ -185,8 +192,49 @@ public class MainLayoutController {
     @FXML
     private void handleThemeToggle() {
         boolean currentlyDark = AppContext.getInstance().isDarkMode();
-        AppContext.getInstance().setDarkMode(!currentlyDark);
-        updateThemeButton();
+
+        if (rootStack != null && mainRoot != null && mainRoot.getWidth() > 0 && mainRoot.getHeight() > 0) {
+            if (themeTransition != null) {
+                themeTransition.stop();
+            }
+            if (themeOverlay != null) {
+                themeOverlay.fitWidthProperty().unbind();
+                themeOverlay.fitHeightProperty().unbind();
+                rootStack.getChildren().remove(themeOverlay);
+                themeOverlay = null;
+            }
+
+            WritableImage snapshot = mainRoot.snapshot(null, null);
+            ImageView overlay = new ImageView(snapshot);
+            overlay.setMouseTransparent(true);
+            overlay.setPreserveRatio(false);
+            overlay.fitWidthProperty().bind(rootStack.widthProperty());
+            overlay.fitHeightProperty().bind(rootStack.heightProperty());
+            rootStack.getChildren().add(overlay);
+            themeOverlay = overlay;
+
+            AppContext.getInstance().setDarkMode(!currentlyDark);
+            updateThemeButton();
+
+            FadeTransition fade = new FadeTransition(Duration.millis(280), overlay);
+            fade.setFromValue(1.0);
+            fade.setToValue(0.0);
+            fade.setInterpolator(Interpolator.EASE_OUT);
+            fade.setOnFinished(e -> {
+                overlay.fitWidthProperty().unbind();
+                overlay.fitHeightProperty().unbind();
+                rootStack.getChildren().remove(overlay);
+                if (themeOverlay == overlay) {
+                    themeOverlay = null;
+                }
+                themeTransition = null;
+            });
+            themeTransition = fade;
+            fade.play();
+        } else {
+            AppContext.getInstance().setDarkMode(!currentlyDark);
+            updateThemeButton();
+        }
     }
 
     private void updateThemeButton() {

@@ -8,7 +8,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class DatabaseManager {
-    private static final String DB_FILE_NAME = "repair_shop.db";
+    private static final String DB_FILE_NAME = "FixTrack.db";
     private static final String DB_URL = initDbUrl();
 
     private static String initDbUrl() {
@@ -19,7 +19,7 @@ public class DatabaseManager {
     /**
      * Resolves the database file location.
      * Walks up from the class location to find the project root (the folder
-     * containing pom.xml), then returns repair_shop.db inside that folder.
+     * containing pom.xml), then returns FixTrack.db inside that folder.
      * Falls back to the current working directory if the walk fails.
      */
     private static File resolveDatabaseFile() {

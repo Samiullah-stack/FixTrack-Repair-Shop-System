@@ -19,20 +19,15 @@ git clone https://github.com/Samiullah-stack/FixTrack-Repair-Shop-System.git
 cd FixTrack-Repair-Shop-System
 ```
 
-- **Windows (Batch):** Double-click `run.bat` (or `run-fixtrack.bat`)
-- **Windows (PowerShell):**
-  ```powershell
-  .\run.ps1
-  ```
+- **Windows (Batch):** Double-click `run.bat`
 - **Maven CLI:**
   ```bash
   mvn clean javafx:run
   ```
 
-### Demo Login
+### Login Credentials
 - **Username:** `admin`
 - **Password:** `1234`
-- Or click **"Fill Demo Credentials"** on the login screen.
 
 ---
 
@@ -61,7 +56,7 @@ cd FixTrack-Repair-Shop-System
 1. Open **Apache NetBeans**.
 2. Go to **File > Open Project...** and select the `FixTrack-Repair-Shop-System-main` folder (recognized as a Maven project via `pom.xml`).
 3. Right-click the project > **Properties > Build > Compile** and select **JDK 21** (or newer).
-4. Press **F6** (or click **Run Project**). NetBeans uses `nbactions.xml` to execute `javafx:run`.
+4. Press **F6** (or click **Run Project**) to execute `javafx:run`.
 
 ---
 
@@ -93,12 +88,9 @@ FixTrack-Repair-Shop-System-main/
 ├── .gitattributes
 ├── .gitignore
 ├── LICENSE
-├── nbactions.xml
 ├── pom.xml
 ├── Readme.md
 ├── run.bat
-├── run.ps1
-├── run-fixtrack.bat
 ├── docs/
 │   ├── database_design.txt
 │   ├── future_features.txt
@@ -187,7 +179,7 @@ Detailed technical documentation is available in [`docs/`](docs/):
 - **"JavaFX runtime components are missing"**: Run the app with `mvn clean javafx:run` (or NetBeans **F6**) rather than running `FixTrackApp` directly without JavaFX module arguments.
 - **Wrong JDK version**: Ensure `java -version` and your IDE project compile settings point to **JDK 21 or newer**.
 - **`mvn` is not recognized**: Install Apache Maven 3.8+ and add its `bin` folder to your system `PATH`, or run from Apache NetBeans.
-- **Where `repair_shop.db` lives**: `DatabaseManager` automatically creates `repair_shop.db` in the project root folder (next to `pom.xml`) on first launch and seeds demo data if empty, so deleting `repair_shop.db` safely resets the database.
+- **Where `FixTrack.db` lives**: `DatabaseManager` automatically creates an empty `FixTrack.db` (schema tables only) in the project root folder (next to `pom.xml`) on first launch, so deleting `FixTrack.db` safely resets the database.
 
 ---
 

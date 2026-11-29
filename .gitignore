@@ -1,14 +1,25 @@
+# Maven / Build outputs
 target/
-.vscode/
-*.code-workspace
-*.class
-*.log
-*.db
-*.db-journal
-nbproject/private/
 build/
 dist/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# SQLite temporary/lock files (FixTrack.db in root is tracked)
+*.db-journal
+*.db-wal
+*.db-shm
+
+# IDE & Editor files
+.vscode/
+*.code-workspace
 .idea/
 *.iml
+nbproject/private/
+
+# OS generated files
 .DS_Store
 Thumbs.db

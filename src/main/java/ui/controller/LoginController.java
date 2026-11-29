@@ -104,11 +104,4 @@ public class LoginController {
             errorLabel.setManaged(true);
         }
     }
-
-    @FXML
-    private void handleQuickDemoFill() {
-        usernameField.setText(ADMIN_USER);
-        passwordField.setText(ADMIN_PASS);
-        handleLogin();
-    }
 }

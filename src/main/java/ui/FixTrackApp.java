@@ -29,7 +29,6 @@ public class FixTrackApp extends Application {
     @Override
     public void init() throws Exception {
         DatabaseManager.initializeDatabase();
-        AppContext.getInstance().seedDemoDataIfEmpty();
     }
 
     @Override
